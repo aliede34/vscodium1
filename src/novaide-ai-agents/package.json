@@ -1,0 +1,74 @@
+{
+  "name": "novaide-ai-agents",
+  "displayName": "Novaide Multi-Agent AI",
+  "description": "Built-in 4-agent parallel AI assistant for Novaide",
+  "version": "0.1.0",
+  "publisher": "novaide",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "AI",
+    "Other"
+  ],
+  "activationEvents": [
+    "onView:novaide.agentsView",
+    "onCommand:novaide.runParallelAgents"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "novaide-ai",
+          "title": "Novaide AI Agents",
+          "icon": "$(hubot)"
+        }
+      ]
+    },
+    "views": {
+      "novaide-ai": [
+        {
+          "type": "webview",
+          "id": "novaide.agentsView",
+          "name": "4-Agent Orchestrator"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "novaide.runParallelAgents",
+        "title": "Novaide: Run 4 AI Agents in Parallel"
+      }
+    ],
+    "configuration": {
+      "title": "Novaide AI Agents",
+      "properties": {
+        "novaide.ai.apiEndpoint": {
+          "type": "string",
+          "default": "https://api.openai.com/v1/chat/completions",
+          "description": "OpenAI-compatible chat completions endpoint"
+        },
+        "novaide.ai.apiKey": {
+          "type": "string",
+          "default": "",
+          "description": "API Key for the AI provider"
+        },
+        "novaide.ai.model": {
+          "type": "string",
+          "default": "gpt-4o-mini",
+          "description": "Model name to use for all 4 agents"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.3.0"
+  }
+}
